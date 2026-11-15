@@ -20,9 +20,10 @@ def main() -> None:
         deny = True
     output = {'hookSpecificOutput': {'hookEventName': 'preToolUse'}}
     if deny:
-        output['hookSpecificOutput'].update(
-            permissionDecision='deny',
-            permissionDecisionReason='Harness: merge는 사람이 PR·CI·리뷰를 확인하고 명시적으로 승인하여 GitHub에서 직접 수행하세요.')
+        decision = {'permissionDecision': 'deny',
+                    'permissionDecisionReason': 'Harness: merge는 사람이 PR·CI·리뷰를 확인하고 명시적으로 승인하여 GitHub에서 직접 수행하세요.'}
+        output.update(decision)  # VS Code: 최상위 결정을 읽음 (없으면 승인 카드가 그대로 뜸)
+        output['hookSpecificOutput'].update(decision)  # Copilot CLI 호환
     with (ROOT / '.github/hooks/hook.log').open('a', encoding='utf-8') as stream:
         stream.write(f'preToolUse merge-guard deny={deny}\n')
     print(json.dumps(output))  # ASCII JSON: 한글 Windows 에서도 안 깨짐

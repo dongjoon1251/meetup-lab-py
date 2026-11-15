@@ -53,7 +53,9 @@ def main() -> None:
         stream.write(f'preToolUse {name} deny={deny}\n')
     output = {'hookSpecificOutput': {'hookEventName': 'preToolUse'}}
     if deny:
-        output['hookSpecificOutput'].update(permissionDecision='deny', permissionDecisionReason=reason)
+        decision = {'permissionDecision': 'deny', 'permissionDecisionReason': reason}
+        output.update(decision)  # VS Code: 최상위 결정을 읽음 (없으면 승인 카드가 그대로 뜸)
+        output['hookSpecificOutput'].update(decision)  # Copilot CLI 호환
     print(json.dumps(output))  # ASCII JSON: 한글 Windows 에서도 안 깨짐
 
 
