@@ -7,6 +7,17 @@
 
 ## 시작하기
 
+한 번에 준비 (도구 확인 · 없으면 설치 → `.venv` 생성 → 패키지 설치 → 환경 점검 · 테스트):
+
+```bash
+# Windows PowerShell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup\setup.ps1
+# mac/Linux
+bash setup/setup.sh
+```
+
+마지막 줄에 `준비 완료` 가 나오면 끝입니다. 직접 하려면:
+
 ```bash
 python -m venv .venv      # mac 에서 python 이 없으면 python3 -m venv .venv
 # Windows: .venv\Scripts\Activate.ps1   mac/Linux: source .venv/bin/activate
@@ -55,6 +66,7 @@ data/seed.json               행사 EVT-01 (정원 3) · 메뉴 3개 · 투표 �
 data/samples/                basic.log · waitlist.log (한 줄 = 요청 1건)
 docs/issues/                 요구사항 (이슈 #1 ~ #3)
 scripts/                     check_env.py · seed_demo.py · check_registration.py
+setup/                       setup.ps1 (Windows) · setup.sh (mac/Linux) — 실습 환경 한 번에 준비
 tests/                       helpers.py(T0 · at()) · conftest.py(store reset)
 ```
 
