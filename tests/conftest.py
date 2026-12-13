@@ -16,6 +16,13 @@ def reset_store():
     app.dependency_overrides.clear()
 
 
+@pytest.fixture(autouse=True)
+def no_webhook_url(monkeypatch):
+    """셸에 MEETUP_WEBHOOK_URL 이 있어도 승격 테스트가 실제 웹훅을 보내지 않게 한다.
+    웹훅 테스트는 URL 을 직접 넣고 HTTP 를 모의한다."""
+    monkeypatch.delenv("MEETUP_WEBHOOK_URL", raising=False)
+
+
 @pytest.fixture
 def client():
     """API 클라이언트. 서버 시각은 T0 로 고정 — 바꾸려면 set_now(at(...))."""

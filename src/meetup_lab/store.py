@@ -7,6 +7,7 @@ import json
 import os
 from datetime import datetime, timedelta
 from pathlib import Path
+from threading import RLock
 
 from meetup_lab.models import (
     Event,
@@ -22,6 +23,7 @@ SEED_PATH = Path(os.environ.get("MEETUP_SEED", Path(__file__).resolve().parents[
 
 class Store:
     def __init__(self) -> None:
+        self.registration_lock = RLock()
         self.reset()
 
     def reset(self) -> None:
