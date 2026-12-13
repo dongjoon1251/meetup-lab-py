@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "meetup": {
+      "type": "local",
+      "command": "python",
+      "args": ["mcp_server/meetup_mcp.py"],
+      "env": {
+        "MEETUP_API": "http://127.0.0.1:8000",
+        "MEETUP_API_KEY": "${MEETUP_API_KEY}"
+      },
+      "tools": ["*"]
+    }
+  }
+}

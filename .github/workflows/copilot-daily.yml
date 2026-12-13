@@ -1,0 +1,25 @@
+name: Copilot test summary
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  copilot-requests: write
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+      - name: Run tests and summarize failures
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ai_test_summary.py | tee -a "$GITHUB_STEP_SUMMARY"

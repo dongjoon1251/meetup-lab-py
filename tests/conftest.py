@@ -23,6 +23,13 @@ def no_webhook_url(monkeypatch):
     monkeypatch.delenv("MEETUP_WEBHOOK_URL", raising=False)
 
 
+@pytest.fixture(autouse=True)
+def no_api_key(monkeypatch):
+    """앱 · CLI 의 MCP 서버용으로 셸에 MEETUP_API_KEY 를 넣어 두어도 기존 테스트가 401 로 깨지지 않게 한다.
+    키 검사 테스트는 monkeypatch.setenv 로 키를 직접 넣는다."""
+    monkeypatch.delenv("MEETUP_API_KEY", raising=False)
+
+
 @pytest.fixture
 def client():
     """API 클라이언트. 서버 시각은 T0 로 고정 — 바꾸려면 set_now(at(...))."""
