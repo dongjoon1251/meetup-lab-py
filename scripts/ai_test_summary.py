@@ -16,6 +16,9 @@ PROMPT = """아래는 pytest 실패 출력이다. 저장소 코드를 읽어 원
 
 
 def main() -> int:
+    # Windows 콘솔 · 파이프 인코딩(cp949)에서도 출력이 죽지 않게 한다
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(errors="replace")
     test = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "--no-header", "-p", "no:cacheprovider"],
                           capture_output=True, text=True, encoding="utf-8", errors="replace")
     tail = "\n".join((test.stdout + test.stderr).splitlines()[-80:])
